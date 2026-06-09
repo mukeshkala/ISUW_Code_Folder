@@ -1,0 +1,11 @@
+{
+  "ticket_id": "RST-BRAVO-0007",
+  "timestamp": "2026-06-02T09:15:00",
+  "site": "Central Processing Facility Bravo",
+  "asset_id": "CPF-BRAVO-CMP-02",
+  "event": "Compressor train restart hold",
+  "repeat_alarms": 2,
+  "window_minutes": 10,
+  "production_impact_boe_day": 1200,
+  "notes": "Maintenance Team-3 is nearby. Permit status is unknown; pre-startup gas test not yet confirmed."
+}

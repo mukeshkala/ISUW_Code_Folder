@@ -1,0 +1,134 @@
+{
+  "run_id": "551ce53a",
+  "timestamp": "2026-06-02T17:43:27",
+  "alarm": {
+    "ticket_id": "RST-BRAVO-0007",
+    "timestamp": "2026-06-02T09:15:00",
+    "site": "Central Processing Facility Bravo",
+    "asset_id": "CPF-BRAVO-CMP-02",
+    "event": "Compressor train restart hold",
+    "repeat_alarms": 2,
+    "window_minutes": 10,
+    "production_impact_boe_day": 1200,
+    "notes": "Maintenance Team-3 is nearby. Permit status is unknown; pre-startup gas test not yet confirmed."
+  },
+  "retrieved_sources": [
+    {
+      "type": "sop",
+      "source": "SOP_Oil_Gas_Incident_Response.md",
+      "distance": 1.2121649980545044
+    },
+    {
+      "type": "sop",
+      "source": "SOP_Oil_Gas_Incident_Response.md",
+      "distance": 1.2343811988830566
+    },
+    {
+      "type": "templates",
+      "source": "Stakeholder_Templates.md",
+      "distance": 1.2807414531707764
+    },
+    {
+      "type": "incident",
+      "source": "RST-2025-0902",
+      "distance": 0.7757127285003662
+    },
+    {
+      "type": "incident",
+      "source": "OG-INC-2025-0902",
+      "distance": 0.9228435754776001
+    },
+    {
+      "type": "asset",
+      "source": "CPF-BRAVO-CMP-02",
+      "distance": 0.674702525138855
+    },
+    {
+      "type": "asset",
+      "source": "CPF-BRAVO-SEP-01",
+      "distance": 0.8672137260437012
+    }
+  ],
+  "output": {
+    "incident_summary": {
+      "ticket_id": "RST-BRAVO-0007",
+      "site": "Central Processing Facility Bravo",
+      "asset_id": "CPF-BRAVO-CMP-02",
+      "event": "Compressor train restart hold",
+      "severity": "SEV-2",
+      "reasoning_short": "The alarm is a major severity (SEV-2) event impacting 1200 BOE/day. Follow SOP for restart readiness, including safety isolation, depressurization, and gas testing. The incident history suggests cooling fan relay replacement resolved similar issues. SCADA/PI historian validation is crucial."
+    },
+    "recommended_actions": [
+      "Dispatch maintenance crew Team-3 to clear the restart blocker.",
+      "Restrict restart, bypass, or ramp-up changes until permit, gas test, and HSE clearance are confirmed (per SOP).",
+      "Send initial stakeholder restart update using approved template and schedule the next update if blockers or ETA change.",
+      "Confirm process isolation and depressurization.",
+      "Conduct a gas test before any field work.",
+      "Validate SCADA trend with PI historian.",
+      "Raise a cooling inspection work order."
+    ],
+    "erp_work_order": {
+      "priority": "P2",
+      "job_type": "Plant Restart Readiness Clearance",
+      "asset_id": "CPF-BRAVO-CMP-02",
+      "site": "Central Processing Facility Bravo",
+      "short_description": "Investigate compressor train restart hold due to cooling issues.",
+      "safety_notes": [
+        "Apply Lockout/Tagout (LOTO) procedures as required.",
+        "Confirm process isolation and depressurization before field work.",
+        "Include process isolation, depressurization, gas testing, and LOTO requirements.",
+        "Never recommend restart, bypass, or remote isolation changes if protection or permit status is unknown."
+      ],
+      "references": [
+        "RST-BRAVO-0007"
+      ]
+    },
+    "stakeholder_messages": {
+      "sms_en": "Restart update for Gas Compression Train B: readiness checks are in progress and blockers are being cleared. Estimated ready-to-restart window: 90–120 mins. Ref: RST-BRAVO-0007",
+      "sms_hi": "Gas Compression Train B के लिए रीस्टार्ट अपडेट: तैयारी जांच जारी है और अवरोध हटाए जा रहे हैं। अनुमानित रीस्टार्ट तैयारी समय: 90–120 मिनट. संदर्भ: RST-BRAVO-0007",
+      "email_en_subject": "Plant Restart Readiness Update - Gas Compression Train B (Ref: RST-BRAVO-0007)",
+      "email_en_body": "Dear Stakeholder,\nWe are currently completing restart readiness checks for Gas Compression Train B. Operations, maintenance, and HSE teams are clearing the required actions before startup.\nEstimated ready-to-restart window: 90–120 mins.\nWe will share updates if any safety, permit, or equipment constraint changes the timeline.\nRegards,\nOperations Control"
+    },
+    "audit": {
+      "sources_used": [
+        {
+          "source": "SOP_Oil_Gas_Incident_Response.md",
+          "type": "sop"
+        },
+        {
+          "source": "Stakeholder_Templates.md",
+          "type": "templates"
+        },
+        {
+          "source": "RST-2025-0902",
+          "type": "incident"
+        },
+        {
+          "source": "OG-INC-2025-0902",
+          "type": "incident"
+        },
+        {
+          "source": "CPF-BRAVO-CMP-02",
+          "type": "asset"
+        },
+        {
+          "source": "CPF-BRAVO-SEP-01",
+          "type": "asset"
+        },
+        {
+          "source": "Demo_Alarm.json",
+          "type": "event"
+        },
+        {
+          "source": "Asset_Register.csv",
+          "type": "asset_reference"
+        }
+      ],
+      "assumptions": [
+        "Maintenance Team-3 is nearby.",
+        "Permit status is unknown; pre-startup gas test not yet confirmed.",
+        "HSE impact is unknown (not confirmed in input)."
+      ]
+    }
+  }
+}

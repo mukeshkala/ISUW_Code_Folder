@@ -1,0 +1,130 @@
+{
+  "run_id": "6f0e44ce",
+  "timestamp": "2026-03-04T08:37:12",
+  "alarm": {
+    "ticket_id": "OUT-ALPHA-0007",
+    "timestamp": "2026-02-24T21:10:00",
+    "site": "Substation Alpha",
+    "asset_id": "SS-ALPHA-FDR-12",
+    "event": "Feeder trip alarm",
+    "repeat_alarms": 2,
+    "window_minutes": 10,
+    "impact_customers": 450,
+    "notes": "Crew Team-3 is nearby. Critical services impact is unknown."
+  },
+  "retrieved_sources": [
+    {
+      "type": "sop",
+      "source": "SOP_Outage_Restoration.md",
+      "distance": 1.0240323543548584
+    },
+    {
+      "type": "sop",
+      "source": "SOP_Outage_Restoration.md",
+      "distance": 1.0558674335479736
+    },
+    {
+      "type": "templates",
+      "source": "Customer_Templates.md",
+      "distance": 1.2241184711456299
+    },
+    {
+      "type": "incident",
+      "source": "INC-2025-1120",
+      "distance": 0.8964828252792358
+    },
+    {
+      "type": "incident",
+      "source": "INC-2025-0902",
+      "distance": 1.0882021188735962
+    },
+    {
+      "type": "asset",
+      "source": "SS-ALPHA-FDR-12",
+      "distance": 0.7743271589279175
+    },
+    {
+      "type": "asset",
+      "source": "SS-ALPHA-TX-01",
+      "distance": 1.0336694717407227
+    }
+  ],
+  "output": {
+    "incident_summary": {
+      "ticket_id": "OUT-ALPHA-0007",
+      "site": "Substation Alpha",
+      "asset_id": "SS-ALPHA-FDR-12",
+      "event": "Feeder trip alarm",
+      "severity": "SEV-2",
+      "reasoning_short": "The alarm is a SEV-2 event due to repeated feeder trips. Follow SOP for outage restoration, dispatch crew, restrict switching, and create an ERP work order."
+    },
+    "recommended_actions": [
+      "Send initial customer update using approved template and schedule the next update if ETA changes.",
+      "Validate outage via OMS/DMS and confirm affected feeders.",
+      "Check repeat trips/alarms and correlate with asset history.",
+      "Dispatch crew and restrict switching changes until clearance.",
+      "Create ERP work order with correct priority and safety notes."
+    ],
+    "erp_work_order": {
+      "priority": "P2",
+      "job_type": "Fault Investigation - Feeder Trip",
+      "asset_id": "SS-ALPHA-FDR-12",
+      "site": "Substation Alpha",
+      "short_description": "Feeder trip alarm - dispatch crew and restrict switching pending clearance.",
+      "safety_notes": [
+        "Apply Lockout/Tagout (LOTO) procedures as required.",
+        "Confirm isolation and earthing before field work.",
+        "Confirm isolation and earthing before any field work.",
+        "Include isolation confirmation requirement."
+      ],
+      "references": [
+        "OUT-ALPHA-0007"
+      ]
+    },
+    "customer_messages": {
+      "sms_en": "Power supply is temporarily interrupted in Indiranagar. Our teams are working to restore service. Estimated restoration: 60–90 mins. Ref: OUT-ALPHA-0007",
+      "sms_hi": "Indiranagar में बिजली आपूर्ति अस्थायी रूप से बाधित है। हमारी टीम सेवा बहाल करने के लिए काम कर रही है। अनुमानित समय: 60–90 मिनट. संदर्भ: OUT-ALPHA-0007",
+      "email_en_subject": "Power Interruption Update - Indiranagar (Ref: OUT-ALPHA-0007)",
+      "email_en_body": "Dear Customer,\nWe are currently responding to a power interruption affecting Indiranagar. Our teams are working to restore service.\nEstimated restoration time: 60–90 mins.\nWe will share updates if timelines change.\nRegards,\nUtility Operations"
+    },
+    "audit": {
+      "sources_used": [
+        {
+          "source": "SOP_Outage_Restoration.md",
+          "type": "sop"
+        },
+        {
+          "source": "Customer_Templates.md",
+          "type": "templates"
+        },
+        {
+          "source": "INC-2025-1120",
+          "type": "incident"
+        },
+        {
+          "source": "INC-2025-0902",
+          "type": "incident"
+        },
+        {
+          "source": "SS-ALPHA-FDR-12",
+          "type": "asset"
+        },
+        {
+          "source": "SS-ALPHA-TX-01",
+          "type": "asset"
+        },
+        {
+          "source": "Demo_Alarm.json",
+          "type": "event"
+        },
+        {
+          "source": "Asset_Register.csv",
+          "type": "asset_reference"
+        }
+      ],
+      "assumptions": [
+        "Critical services impact is unknown."
+      ]
+    }
+  }
+}

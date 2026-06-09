@@ -1,0 +1,66 @@
+{
+  "run_id": "7bb04d4f",
+  "timestamp": "2026-03-01T21:47:27",
+  "alarm": {
+    "ticket_id": "OUT-ALPHA-0007",
+    "timestamp": "2026-02-24T21:10:00",
+    "site": "Substation Alpha",
+    "asset_id": "SS-ALPHA-FDR-12",
+    "event": "Feeder trip alarm",
+    "repeat_alarms": 2,
+    "window_minutes": 10,
+    "impact_customers": 450,
+    "notes": "Crew Team-3 is nearby. Critical services impact is unknown."
+  },
+  "retrieved_sources": [],
+  "output": {
+    "incident_summary": {
+      "ticket_id": "OUT-ALPHA-0007",
+      "site": "Substation Alpha",
+      "asset_id": "SS-ALPHA-FDR-12",
+      "event": "Feeder trip alarm",
+      "severity": "SEV-1",
+      "reasoning_short": "Feeder trip alarm with repeat occurrences."
+    },
+    "recommended_actions": [
+      "Dispatch Crew Team-3",
+      "Restrict switching until clearance",
+      "Investigate feeder trip cause"
+    ],
+    "erp_work_order": {
+      "priority": "P1",
+      "job_type": "Feeder Trip Investigation",
+      "asset_id": "SS-ALPHA-FDR-12",
+      "site": "Substation Alpha",
+      "short_description": "Investigate cause of feeder trip on SS-ALPHA-FDR-12",
+      "safety_notes": [
+        "Follow all safety procedures",
+        "Lockout/Tagout procedures"
+      ],
+      "references": [
+        "OUT-ALPHA-0007"
+      ]
+    },
+    "customer_messages": {
+      "sms_en": "Alert: Feeder trip at Substation Alpha. Impacting 450 customers. ETA: 60–90 mins.",
+      "sms_hi": "Alert: Substation Alpha feeder trip. 450 customers affected. ETA: 60-90 mins.",
+      "email_en_subject": "Substation Alpha Feeder Trip - Service Impact",
+      "email_en_body": "Dear Customer, We are currently investigating a feeder trip at Substation Alpha, impacting 450 customers. We estimate the repair time to be 60-90 minutes. We will provide updates as they become available."
+    },
+    "audit": {
+      "sources_used": [
+        {
+          "source": "Alarm Details",
+          "type": "Alarm"
+        },
+        {
+          "source": "Crew Availability",
+          "type": "Personnel"
+        }
+      ],
+      "assumptions": [
+        "Critical services impact is unknown"
+      ]
+    }
+  }
+}

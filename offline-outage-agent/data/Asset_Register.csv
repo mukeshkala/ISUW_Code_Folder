@@ -1,0 +1,4 @@
+asset_id,asset_type,site,area,criticality
+CPF-BRAVO-CMP-02,Gas Compressor,Central Processing Facility Bravo,Gas Compression Train B,High
+CPF-BRAVO-SEP-01,Production Separator,Central Processing Facility Bravo,Process Train B,High
+PS-ALPHA-PMP-02,Crude Transfer Pump,Pump Station Alpha,North Field Export Line,Medium

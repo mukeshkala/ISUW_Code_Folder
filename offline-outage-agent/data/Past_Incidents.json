@@ -1,0 +1,18 @@
+[
+  {
+    "incident_id": "RST-2025-1120",
+    "summary": "Compressor train restart delayed by unresolved permit and missing gas-test confirmation",
+    "production_impact_boe_day": 900,
+    "actions_taken": ["Maintenance crew dispatched", "ERP/EAM restart clearance work order created", "Startup restricted pending permit and HSE clearance"],
+    "resolution": "Permit-to-work status reconciled and gas-test record attached before restart authorization",
+    "lessons": "Agent checklist reduced manual handoffs by surfacing missing permit and gas-test evidence early."
+  },
+  {
+    "incident_id": "RST-2025-0902",
+    "summary": "Compressor discharge temperature trend blocked restart at CPF-BRAVO-CMP-02",
+    "production_impact_boe_day": 1200,
+    "actions_taken": ["SCADA trend validated with PI historian", "Cooling inspection work order raised", "Restart sequence held until HSE and operations clearance"],
+    "resolution": "Cooling fan relay replaced and compressor returned to normal operating envelope",
+    "lessons": "Pre-startup evidence bundle helped operations approve restart faster after maintenance sign-off."
+  }
+]

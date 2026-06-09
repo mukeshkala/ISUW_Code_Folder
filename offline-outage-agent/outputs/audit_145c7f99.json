@@ -1,0 +1,17 @@
+{
+  "run_id": "145c7f99",
+  "timestamp": "2026-03-01T21:38:07",
+  "alarm": {
+    "ticket_id": "OUT-ALPHA-0007",
+    "timestamp": "2026-02-24T21:10:00",
+    "site": "Substation Alpha",
+    "asset_id": "SS-ALPHA-FDR-12",
+    "event": "Feeder trip alarm",
+    "repeat_alarms": 2,
+    "window_minutes": 10,
+    "impact_customers": 450,
+    "notes": "Crew Team-3 is nearby. Critical services impact is unknown."
+  },
+  "retrieved_sources": [],
+  "output": {}
+}
