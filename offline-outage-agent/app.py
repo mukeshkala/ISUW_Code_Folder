@@ -102,8 +102,14 @@ def main():
 div[data-testid="stToolbar"] { visibility: hidden; height: 0; }
 
       /* Titles */
-      .page-title { font-size: 1.6rem; font-weight: 650; margin-bottom: .1rem; }
-      .page-subtitle { color: rgba(250,250,250,0.65); font-size: 0.95rem; margin-bottom: 1.2rem; }
+      .page-title { font-size: 1.55rem; font-weight: 650; margin-bottom: .15rem; letter-spacing: 0; }
+      .page-subtitle {
+        color: rgba(250,250,250,0.65);
+        font-size: 0.94rem;
+        line-height: 1.45;
+        margin-bottom: 1.1rem;
+        max-width: 980px;
+      }
 
       @media (prefers-color-scheme: light) {
         .page-subtitle { color: rgba(20,20,20,0.65); }
@@ -112,17 +118,31 @@ div[data-testid="stToolbar"] { visibility: hidden; height: 0; }
       /* KPI cards */
       .kpi {
         border: 1px solid rgba(255,255,255,0.10);
-        border-radius: 14px;
+        border-radius: 8px;
         padding: 14px 16px;
         background: rgba(255,255,255,0.03);
-        height: 92px;
+        min-height: 106px;
+        overflow: hidden;
       }
       @media (prefers-color-scheme: light) {
         .kpi { border: 1px solid rgba(0,0,0,0.08); background: rgba(0,0,0,0.02); }
       }
-      .kpi-label { font-size: 0.82rem; opacity: .75; margin-bottom: 6px; }
-      .kpi-value { font-size: 1.35rem; font-weight: 650; line-height: 1.1; }
-      .kpi-sub { margin-top: 6px; font-size: 0.8rem; opacity: .70; }
+      .kpi-label { font-size: 0.78rem; opacity: .72; margin-bottom: 6px; }
+      .kpi-value {
+        font-size: 1.08rem;
+        font-weight: 650;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      .kpi-sub { margin-top: 7px; font-size: 0.78rem; opacity: .70; overflow-wrap: anywhere; }
+
+      .command-title { font-size: 1rem; font-weight: 650; margin-bottom: .15rem; }
+      .command-copy { font-size: .88rem; opacity: .72; line-height: 1.35; }
+      div[data-testid="stButton"] > button {
+        min-height: 42px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
 
       /* Section headers */
       .section-title { font-size: 1.1rem; font-weight: 650; margin-top: .4rem; }
@@ -175,7 +195,7 @@ div[data-testid="stToolbar"] { visibility: hidden; height: 0; }
     st.sidebar.write(f"Documents: **{(ROOT / 'data').exists()}**")
 
     st.sidebar.markdown("---")
-    run_sidebar_btn = st.sidebar.button("Run readiness agent", use_container_width=True)
+    st.sidebar.caption("Use the main page action panel to run the readiness agent.")
 
     # Build alarm dict
     alarm = {
@@ -214,11 +234,16 @@ div[data-testid="stToolbar"] { visibility: hidden; height: 0; }
     with k5:
         kpi_card("Ready-to-restart window", eta, "Heuristic for demo")
 
-    action_left, action_right = st.columns([1, 2])
-    with action_left:
-        run_main_btn = st.button("Run readiness agent", type="primary", use_container_width=True)
-    with action_right:
-        st.caption("Runs retrieval, readiness validation, action drafting, stakeholder messaging, and audit trace generation.")
+    with st.container(border=True):
+        action_copy, action_button = st.columns([2.7, 1], vertical_alignment="center")
+        with action_copy:
+            st.markdown(
+                "<div class='command-title'>Generate restart readiness package</div>"
+                "<div class='command-copy'>Runs retrieval, readiness validation, action drafting, stakeholder messaging, and audit trace generation.</div>",
+                unsafe_allow_html=True,
+            )
+        with action_button:
+            run_main_btn = st.button("Run readiness agent", type="primary", use_container_width=True)
 
     st.markdown("---")
 
@@ -227,7 +252,7 @@ div[data-testid="stToolbar"] { visibility: hidden; height: 0; }
         st.session_state.last_run = None
 
     # Execute agent
-    if run_sidebar_btn or run_main_btn:
+    if run_main_btn:
         if not ollama_ok:
             st.error("Ollama is not reachable on localhost. Start it and retry (e.g., `open -a Ollama`).")
         else:
